@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { assets } from './data/assets'
+import { music } from './data/music'
+import { MusicPlayer } from './components/MusicPlayer'
 import { experience } from './data/experience'
 import { contactLinks } from './data/contact'
 import { projects } from './data/projects'
@@ -55,12 +57,11 @@ function App() {
       <main>
         <section className="hero" id="home" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="eyebrow">A PERSONAL ENGINEERING JOURNAL</p>
-            <p className="hello">Hello, I&apos;m</p>
+            <p className="hello">Hi, I&apos;m</p>
             <h1 id="hero-title">Astha<br /><em>Patel<span>.</span></em></h1>
             <div className="intro-rule" aria-hidden="true"><span>&#10043;</span></div>
-            <p className="intro">A computer engineering student with a love for <em>thoughtful things</em> and how they work.</p>
-            <p className="detail">At Purdue University, exploring embedded systems, software engineering, and data engineering.</p>
+            <p className="intro">A computer engineering student with an interest in building practical, reliable technology.</p>
+          { /* <p className="detail">At Purdue University, exploring embedded systems, software engineering, and data engineering.</p>*/}
             <div className="hero-actions">
               <a className="action action-primary" href="#projects">View Projects <span aria-hidden="true">&#8599;</span></a>
               <a className="action action-secondary" href={assets.resumes.embeddedSoftware}>R&eacute;sum&eacute; <span aria-hidden="true">&#8599;</span></a>
@@ -72,7 +73,7 @@ function App() {
             <div className="paper-layer" />
             <div className="art-mat"><img src={assets.botanicalArtwork} alt="" /></div>
             <div className="tape" />
-            <div className="art-note"><span>ROOTED IN</span><em>curiosity</em></div>
+           {/* <div className="art-note"><span>ROOTED IN</span><em>curiosity</em></div>*/}
           </div>
         </section>
 
@@ -93,11 +94,12 @@ function App() {
               </div>
             </div>
             <div className="about-copy">
-              <h2 id="about-title">A little <em>about me</em></h2>
+              <h2 id="about-title">About me!</h2>
               <div className="section-rule" aria-hidden="true" />
               <p>I&apos;m Astha, a Computer Engineering student at Purdue University interested in embedded systems, software engineering, and data engineering.</p>
               <p>I enjoy exploring how thoughtful software and hardware come together to make useful things.</p>
-              <div className="personal-interests"><h3>Beyond engineering</h3><p>More about my personal interests coming soon.</p></div>
+              <div className="personal-interests"><h3>Beyond engineering</h3><p>Outside of school and work, I enjoy hiking, discovering new music, and traveling whenever I get the chance. If you have a favorite album, I'd love to hear about it! </p></div>
+              <MusicPlayer track={music} />
             </div>
           </div>
         </section>

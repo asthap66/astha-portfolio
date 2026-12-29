@@ -1,4 +1,4 @@
-﻿# Astha Patel's portfolio
+# Astha Patel's portfolio
 
 A React, TypeScript, and Vite portfolio. Run `npm install` once, `npm run dev` for local development, and `npm run build` to check the production build.
 
@@ -15,3 +15,7 @@ Put files in the folders below, then update the corresponding value in `src/data
 Use only supplied photographs or appropriately licensed historical artwork. Record the creator, source, license or permission, and any attribution requirements in `ARTWORK-SOURCES.md` when adding or replacing images. Do not use AI-generated imagery for new assets.
 
 After changes, run `npm run build` and check the updated images and links locally. Replacing a file with another of the same name may require a browser refresh to clear its cache.
+
+## Music player
+
+Place an audio file you have permission to publish in `public/audio/`. In `src/data/music.ts`, set `title` and `artist`, and replace `audioSrc: undefined` with `audioSrc: publicAsset('audio/your-file.mp3')`, using the exact filename and extension. The player remains inactive until a path is supplied and never plays automatically. Optional artwork can be placed in `public/images/music/`; set `artworkSrc` to `publicAsset('images/music/your-cover.jpg')` and provide `artworkAlt` if the image conveys information. Leave `artworkSrc` undefined for no artwork.

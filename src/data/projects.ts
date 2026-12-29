@@ -29,7 +29,7 @@ export const projects: Project[] = [
     description:
       'A cloud-hosted backend system for tracking cybersecurity incidents and managing SEC disclosure deadlines. I developed REST API endpoints, business logic, validation mechanisms, and automated regression tests using Python, FastAPI, PostgreSQL, and Google Cloud.',
     images: [{ src: `${import.meta.env.BASE_URL}images/projects/sec-disclosure/sec-system-architecture.png`, alt: 'Architecture diagram showing API clients, the FastAPI backend, and PostgreSQL database' }],
-    githubComingSoon: true,
+    githubUrl: 'https://github.com/asthap66/sec-project-ece30861',
   },
   {
   title: 'Holo-Adapt',

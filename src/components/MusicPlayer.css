@@ -1,0 +1,12 @@
+﻿.music-player { display: flex; align-items: center; gap: 13px; width: 100%; max-width: 440px; margin-top: 22px; padding: 12px; border: 1px solid var(--indigo); background: var(--ivory); color: var(--midnight); }
+.music-artwork { flex: 0 0 58px; width: 58px; height: 58px; border: 1px solid var(--dusty-blue); object-fit: cover; }
+.music-toggle { flex: 0 0 42px; width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--indigo); background: transparent; color: var(--indigo); font-size: 14px; cursor: pointer; }
+.music-toggle:disabled { opacity: .55; cursor: not-allowed; }
+.music-toggle:focus-visible, .music-progress input:focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; }
+.music-content { flex: 1; min-width: 0; }
+.music-details { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; line-height: 1.15; }
+.music-details strong { font-size: 19px; font-weight: 600; }.music-details span { font-size: 16px; font-style: italic; }
+.music-progress { display: flex; align-items: center; gap: 7px; margin-top: 7px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.music-progress input { flex: 1; min-width: 0; margin: 0; accent-color: var(--indigo); cursor: pointer; }.music-progress input:disabled { cursor: not-allowed; }
+.music-status { margin: 5px 0 0; font-size: 14px; font-style: italic; }
+@media (max-width: 380px) { .music-player { gap: 8px; padding: 9px; }.music-artwork { flex-basis: 44px; width: 44px; height: 44px; }.music-toggle { flex-basis: 38px; width: 38px; height: 38px; } }
