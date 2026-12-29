@@ -1,9 +1,10 @@
-﻿export type ContactLink = { label: string; href?: string }
+import { assets } from './assets'
 
-// Add a GitHub profile or a public résumé URL when ready to share.
+export type ContactLink = { label: string; href?: string }
+
 export const contactLinks: ContactLink[] = [
   { label: 'Email', href: 'mailto:patelastha66@gmail.com' },
   { label: 'LinkedIn', href: 'https://linkedin.com/in/astha-p' },
-  { label: 'GitHub' },
-  { label: 'Résumé' },
+  { label: 'GitHub', href: 'https://github.com/asthap66' },
+  { label: 'Résumé', href: assets.resumes.embeddedSoftware },
 ]

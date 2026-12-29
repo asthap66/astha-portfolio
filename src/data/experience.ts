@@ -21,7 +21,7 @@ export const experience: Experience[] = [
     organization: 'Purdue University',
     role: 'Undergraduate Teaching Assistant',
     dates: 'August 2024 – Present',
-    description: 'Support instruction in software development and data workflows, helping students debug Python programs and assisting with project documentation and grading.',
+    description: 'TA for ILS 103 (fall) and ENGR 103 (spring). Support instruction in software development and data workflows, helping students debug Python programs and assisting with project documentation and grading.',
   },
   {
     organization: 'Purdue University',

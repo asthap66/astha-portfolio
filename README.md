@@ -1,32 +1,17 @@
-# React + TypeScript + Vite
+﻿# Astha Patel's portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React, TypeScript, and Vite portfolio. Run `npm install` once, `npm run dev` for local development, and `npm run build` to check the production build.
 
-Currently, two official plugins are available:
+## Replacing images and resumes
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Put files in the folders below, then update the corresponding value in `src/data/assets.ts`. Paths passed to `publicAsset()` are relative to `public/`: omit `public/` and use the exact filename, capitalization, and extension. The helper includes Vite's base URL, so assets also work when the site is hosted in a subdirectory.
 
-## React Compiler
+- **Homepage botanical artwork:** Put the image in `public/images/home/` and change `assets.botanicalArtwork`, for example `publicAsset('images/home/my-artwork.jpg')`. The main image and the fabric layer both use this value. The current image is legacy AI-generated artwork awaiting a supplied historical replacement.
+- **About carousel portraits:** Put photos in `public/images/about/`. In `assets.portraits`, change each `src` to its path and update its `alt` description. The first item is shown first; reorder, add, or remove entries to change the carousel. Keep at least one entry.
+- **Embedded/software resume:** Put the PDF in `public/resumes/` and change `assets.resumes.embeddedSoftware`, for example `publicAsset('resumes/embedded-software.pdf')`. This is the resume currently linked from the hero and Contact. The existing general resume remains there until you replace it.
+- **Data/software engineering resume:** Put the PDF in `public/resumes/` and replace `assets.resumes.dataSoftwareEngineering` with `publicAsset('resumes/data-software.pdf')`. This setting is reserved for the second resume; it does not add a visible link by itself.
+- **Project images:** Put photos or diagrams in `public/images/projects/` (subfolders are welcome). In `src/data/projects.ts`, find the project and update its `images` array. Each entry needs a `src` such as `` `${import.meta.env.BASE_URL}images/projects/project/photo.jpg` `` and a descriptive `alt`. Leave the array empty to show a neutral placeholder.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Use only supplied photographs or appropriately licensed historical artwork. Record the creator, source, license or permission, and any attribution requirements in `ARTWORK-SOURCES.md` when adding or replacing images. Do not use AI-generated imagery for new assets.
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+After changes, run `npm run build` and check the updated images and links locally. Replacing a file with another of the same name may require a browser refresh to clear its cache.

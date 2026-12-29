@@ -1,21 +1,20 @@
-﻿@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap');
 :root {
-  --burgundy: #702d3c;
-  --burgundy-dark: #431d29;
-  --crimson: #8a3d4b;
-  --rose: #ae7074;
-  --pink: #d3a09a;
-  --cream: #f1e6d1;
-  --paper: #e7d6b9;
-  --olive: #626646;
-  --gold: #a88149;
-  --ink: #49372f;
-  --rule: #ac9073;
+  --indigo: #303860;
+  --midnight: #222A45;
+  --periwinkle: #66759B;
+  --dusty-blue: #A8B3CA;
+  --pale-blue: #E2E7F0;
+  --ivory: #F8F8F5;
+  --white: #FFFFFF;
+  --paper: var(--pale-blue);
+  --ink: var(--midnight);
+  --rule: var(--periwinkle);
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-label: 'DM Sans', Arial, sans-serif;
   font-family: var(--font-display);
-  color: var(--burgundy-dark);
-  background: #d7c4aa;
+  color: var(--midnight);
+  background: var(--dusty-blue);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -23,5 +22,5 @@
 html { scroll-behavior: smooth; }
 body { margin: 0; min-width: 320px; }
 a { color: inherit; }
-a:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 5px; }
-::selection { background: var(--pink); color: var(--burgundy-dark); }
+a:focus-visible { outline: 2px solid var(--indigo); outline-offset: 5px; }
+::selection { background: var(--dusty-blue); color: var(--midnight); }

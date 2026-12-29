@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
+import { assets } from './data/assets'
 import { experience } from './data/experience'
 import { contactLinks } from './data/contact'
-import botanicalOil from './assets/botanical-oil.png'
 import { projects } from './data/projects'
 import './App.css'
 
@@ -9,6 +9,12 @@ const sections = ['home', 'about', 'projects', 'experience', 'contact'] as const
 
 function App() {
   const [activeSection, setActiveSection] = useState<string>('home')
+  const [photoIndex, setPhotoIndex] = useState(0)
+  const currentPhoto = assets.portraits[photoIndex]
+
+  const changePhoto = (direction: number) => {
+    setPhotoIndex((current) => (current + direction + assets.portraits.length) % assets.portraits.length)
+  }
 
   useEffect(() => {
     const updateActiveSection = () => {
@@ -57,14 +63,14 @@ function App() {
             <p className="detail">At Purdue University, exploring embedded systems, software engineering, and data engineering.</p>
             <div className="hero-actions">
               <a className="action action-primary" href="#projects">View Projects <span aria-hidden="true">&#8599;</span></a>
-              <span className="action action-secondary" aria-disabled="true">R&eacute;sum&eacute; <span aria-hidden="true">&#8599;</span><small>Coming soon</small></span>
+              <a className="action action-secondary" href={assets.resumes.embeddedSoftware}>R&eacute;sum&eacute; <span aria-hidden="true">&#8599;</span></a>
             </div>
           </div>
 
           <div className="hero-art" aria-hidden="true">
-            <div className="fabric-layer" />
+            <div className="fabric-layer" style={{ backgroundImage: `url("${assets.botanicalArtwork}")` }} />
             <div className="paper-layer" />
-            <div className="art-mat"><img src={botanicalOil} alt="" /></div>
+            <div className="art-mat"><img src={assets.botanicalArtwork} alt="" /></div>
             <div className="tape" />
             <div className="art-note"><span>ROOTED IN</span><em>curiosity</em></div>
           </div>
@@ -72,11 +78,24 @@ function App() {
 
         <section className="about-section journal-section" id="about" aria-labelledby="about-title">
           <div className="about-inner">
-            <div className="portrait-mat"><div className="portrait-placeholder" role="img" aria-label="Portrait coming soon">Portrait coming soon</div></div>
+            <div className="portrait-mat" role="region" aria-roledescription="carousel" aria-label="About me photos">
+              <div className="portrait-slide" aria-live="polite" aria-atomic="true">
+                {currentPhoto.src ? (
+                  <img className="portrait-photo" src={currentPhoto.src} alt={currentPhoto.alt} />
+                ) : (
+                  <div className="portrait-placeholder">{currentPhoto.alt}</div>
+                )}
+              </div>
+              <div className="portrait-controls">
+                <button type="button" onClick={() => changePhoto(-1)} aria-label="Previous photo">&#8592;</button>
+                <span aria-live="polite">{photoIndex + 1} / {assets.portraits.length}</span>
+                <button type="button" onClick={() => changePhoto(1)} aria-label="Next photo">&#8594;</button>
+              </div>
+            </div>
             <div className="about-copy">
               <h2 id="about-title">A little <em>about me</em></h2>
               <div className="section-rule" aria-hidden="true" />
-              <p>I?m Astha, a Computer Engineering student at Purdue University interested in embedded systems, software engineering, and data engineering.</p>
+              <p>I&apos;m Astha, a Computer Engineering student at Purdue University interested in embedded systems, software engineering, and data engineering.</p>
               <p>I enjoy exploring how thoughtful software and hardware come together to make useful things.</p>
               <div className="personal-interests"><h3>Beyond engineering</h3><p>More about my personal interests coming soon.</p></div>
             </div>
@@ -135,7 +154,7 @@ function App() {
 
         <section className="contact-section journal-section" id="contact" aria-labelledby="contact-title">
           <div className="contact-paper">
-            <h2 id="contact-title">Let?s <em>connect</em></h2>
+            <h2 id="contact-title">Let&apos;s <em>connect</em></h2>
             <p>Thank you for stopping by.</p>
             <ul className="contact-links">
               {contactLinks.map((link) => link.href ? (
