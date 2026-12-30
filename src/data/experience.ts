@@ -1,5 +1,6 @@
-﻿export type Experience = {
+export type Experience = {
   organization: string
+  organizationUrl?: string
   role: string
   dates: string
   description?: string
@@ -14,6 +15,7 @@ export const experience: Experience[] = [
   },
   {
     organization: 'Embedded Systems @ Purdue',
+    organizationUrl: 'https://esap.dev',
     role: 'Vice President',
     dates: 'August 2025 – Present',
   },

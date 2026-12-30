@@ -41,6 +41,6 @@ export const projects: Project[] = [
   title: 'Smartwatch',
   description:
     'A wearable embedded system designed to track heart rate, physical movement, sleep activity, and other health metrics. Developed through Embedded Systems @ Purdue, I contributed to the hardware subsystem through sensor integration, PCB design, and hardware interfacing.',
-  images: [{ src: `${import.meta.env.BASE_URL}images/projects/smart-watch/DSC03905.jpg`, alt: 'Smartwatch project team standing together outdoors' }],
+  images: [{ src: `${import.meta.env.BASE_URL}images/projects/smart-watch/DSC03905-display.webp`, alt: 'Smartwatch project team standing together outdoors' }],
 },
 ]

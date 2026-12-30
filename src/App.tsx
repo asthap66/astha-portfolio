@@ -82,7 +82,7 @@ function App() {
             <div className="portrait-mat" role="region" aria-roledescription="carousel" aria-label="About me photos">
               <div className="portrait-slide" aria-live="polite" aria-atomic="true">
                 {currentPhoto.src ? (
-                  <img className="portrait-photo" src={currentPhoto.src} alt={currentPhoto.alt} />
+                  <img className="portrait-photo" loading="lazy" decoding="async" src={currentPhoto.src} alt={currentPhoto.alt} />
                 ) : (
                   <div className="portrait-placeholder">{currentPhoto.alt}</div>
                 )}
@@ -116,7 +116,7 @@ function App() {
                 <div className="project-visual">
                   {project.images.length > 0 ? (
                     <div className="project-images">
-                      {project.images.map((image) => <img key={image.src} src={image.src} alt={image.alt} loading="lazy" />)}
+                      {project.images.map((image) => <img key={image.src} src={image.src} alt={image.alt} loading="lazy" decoding="async" />)}
                     </div>
                   ) : (
                     <div className="project-placeholder" role="img" aria-label={`Image of ${project.title} coming soon`}><span>Image coming soon</span></div>
@@ -145,7 +145,7 @@ function App() {
                   <p className="timeline-date">{item.dates}</p>
                   <div className="timeline-copy">
                     <h3>{item.role}</h3>
-                    <p className="timeline-organization">{item.organization}</p>
+                    <p className="timeline-organization">{item.organizationUrl ? <a href={item.organizationUrl}>{item.organization}</a> : item.organization}</p>
                     {item.description && <p className="timeline-description">{item.description}</p>}
                   </div>
                 </article>

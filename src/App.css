@@ -88,3 +88,6 @@ nav a:not(.nav-active) { padding: 7px 0; border-bottom: 1px solid transparent; }
 .portrait-controls button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; background: transparent; color: var(--indigo); font: 24px var(--font-display); cursor: pointer; }
 .portrait-controls button:hover { color: var(--indigo); }
 .portrait-controls button:focus-visible { outline: 2px solid var(--indigo); outline-offset: -3px; }
+
+.timeline-organization a { text-underline-offset: 3px; }
+.timeline-organization a:focus-visible { outline-color: var(--ivory); }

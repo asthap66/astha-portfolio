@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import type { MusicTrack } from '../data/music'
 import './MusicPlayer.css'
 
@@ -9,18 +9,15 @@ function formatTime(seconds: number) {
 }
 
 export function MusicPlayer({ track }: { track: MusicTrack }) {
+  return <TrackPlayer key={track.audioSrc ?? ''} track={track} />
+}
+
+function TrackPlayer({ track }: { track: MusicTrack }) {
   const audioRef = useRef<HTMLAudioElement>(null)
   const [playing, setPlaying] = useState(false)
   const [elapsed, setElapsed] = useState(0)
   const [duration, setDuration] = useState(0)
   const [error, setError] = useState(false)
-
-  useEffect(() => {
-    setPlaying(false)
-    setElapsed(0)
-    setDuration(0)
-    setError(false)
-  }, [track.audioSrc])
 
   const togglePlayback = async () => {
     const audio = audioRef.current
